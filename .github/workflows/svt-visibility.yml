@@ -1,0 +1,31 @@
+name: SVT Visibility Engine
+on:
+  schedule:
+    - cron: '17 12 * * *'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: svt-visibility-production
+  cancel-in-progress: false
+jobs:
+  notify-indexnow:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/cache/restore@v4
+        with:
+          path: .svt-visibility
+          key: svt-indexnow-v1-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: |
+            svt-indexnow-v1-
+      - name: Validate engine
+        run: python -m unittest discover -s scripts -p 'test_visibility_engine.py'
+      - name: Check production sitemap and notify IndexNow of changes
+        run: python scripts/visibility_engine.py
+      - uses: actions/cache/save@v4
+        if: success() && hashFiles('.svt-visibility/indexnow-state.json') != ''
+        with:
+          path: .svt-visibility
+          key: svt-indexnow-v1-${{ github.run_id }}-${{ github.run_attempt }}

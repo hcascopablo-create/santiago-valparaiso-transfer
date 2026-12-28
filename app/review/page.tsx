@@ -1,3 +1,7 @@
+import type { Metadata } from "next";
+
+export const metadata: Metadata = { title: "Review your transfer", robots: { index: false, follow: false }, alternates: { canonical: "/review" } };
+
 export default function ReviewPage() {
   return (
     <main className="min-h-screen bg-slate-50">
