@@ -25,3 +25,27 @@ test("each tour can be requested with a fixed WhatsApp source and a separate quo
     assert.ok(message.includes("Source: website / " + tour.id));
   }
 });
+
+test("detail pages have distinct content, correct paths, and no duplicate sales offers", async () => {
+  const { tourDetailPath } = await import("../app/lib/tours.ts");
+  const { tourDetail } = await import("../app/lib/tour-details.ts");
+  const { readFile } = await import("node:fs/promises");
+  const xml = await readFile(new URL("../public/sitemap.xml", import.meta.url), "utf8");
+  const pagePaths = privateTours.map(tourDetailPath);
+  assert.deepEqual(pagePaths, [
+    "/private-tours/santiago-city-tour",
+    "/private-tours/valparaiso-day-trip",
+    "/private-tours/vina-del-mar-day-trip",
+    "/private-tours/wine-and-custom-tours",
+  ]);
+  assert.equal(new Set(pagePaths).size, 4);
+  assert.equal(new Set(privateTours.map(tour => tourDetail(tour).headline)).size, 4);
+  for (const tour of privateTours) {
+    const detail = tourDetail(tour);
+    assert.ok(detail.stops.length >= 3);
+    assert.ok(detail.questions.length >= 3);
+    assert.ok(detail.references.length);
+    assert.ok(xml.includes("<loc>https://santiagovalparaisotransfer.cl" + tourDetailPath(tour) + "</loc>"));
+  }
+  assert.ok(!tourDetail(privateTours[3]).description.includes("USD"));
+});

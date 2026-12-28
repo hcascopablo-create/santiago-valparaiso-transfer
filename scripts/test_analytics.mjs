@@ -33,3 +33,15 @@ test("Netlify previews and localhost cannot pollute live reporting", () => {
   assert.equal(isProduction("localhost"), false);
   assert.equal(isProduction("svt.netlify.app"), false);
 });
+
+test("each detail page is allowlisted and preserves fixed tour inquiry labels", async () => {
+  const { privateTours, tourDetailPath } = await import("../app/lib/tours.ts");
+  for (const tour of privateTours) {
+    const path = tourDetailPath(tour);
+    assert.equal(publicPage(path).page_path, path);
+    assert.equal(contactEvent(path, tour.id, "wa.me").contact_type, "tour_inquiry");
+    assert.equal(contactEvent(path, tour.id, "wa.me").contact_source, tour.id);
+    assert.equal(publicPage(path + "?email=private"), null);
+  }
+  assert.equal(publicPage("/private-tours/unknown"), null);
+});

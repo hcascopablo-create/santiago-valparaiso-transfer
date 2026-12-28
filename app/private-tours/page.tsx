@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { FaWhatsapp } from "react-icons/fa";
 import { company, siteUrl, whatsappUrl } from "../lib/transfer-routes";
-import { privateTours, tourMessage, tourPath, tourRate, tourRateBasis, tourIncludes, tourExcludes } from "../lib/tours";
+import { privateTours, tourMessage, tourPath, tourDetailPath, tourRate, tourRateBasis, tourIncludes, tourExcludes } from "../lib/tours";
 
 const title = "Private Day Tours in Chile | Santiago, Valparaíso & Viña del Mar";
 const description = "Private day tours with driver and guide. Santiago USD 380; Valparaíso or Viña del Mar round trip USD 450 per vehicle. Custom vineyard trips by quotation.";
@@ -31,7 +31,7 @@ const service = {
     description: tour.ratePeriod + ". " + tourRateBasis + ". " + tourIncludes + ". " + tourExcludes,
     price: String(tour.rateUsd),
     priceCurrency: "USD",
-    url: canonical + "#" + tour.id,
+    url: siteUrl + tourDetailPath(tour),
   })),
 };
 
@@ -71,6 +71,7 @@ export default function PrivateToursPage() {
               <ul className="my-5 list-disc space-y-2 pl-5 text-sm leading-relaxed text-slate-700">
                 {tour.ideas.map((idea) => <li key={idea}>{idea}</li>)}
               </ul>
+              <Link href={tourDetailPath(tour)} className="mb-4 inline-flex min-h-11 items-center justify-center rounded-xl border border-slate-300 px-4 py-2 text-center font-semibold text-blue-700 hover:border-blue-600 hover:bg-blue-50">View itinerary &amp; tour details</Link>
               <a href={whatsappUrl(tourMessage(tour),tour.id)} target="_blank" rel="noopener noreferrer" data-svt-event="whatsapp_click" data-svt-source={tour.id} className="mt-auto inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-green-700 px-4 py-3 text-center font-bold text-white hover:bg-green-800">
                 <FaWhatsapp aria-hidden="true" size={22}/>{tour.rateUsd === null ? "Request a custom quote" : "Request this tour"}
               </a>
