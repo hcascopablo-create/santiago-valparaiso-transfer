@@ -59,19 +59,19 @@ export default function ReviewForm() {
         </label>
       </div>
       <label className="block text-sm font-semibold">Your experience
-        <textarea name="comment" className={inputStyle + " min-h-32 resize-y"} value={comment} onChange={(event) => setComment(event.target.value)} minLength={5} maxLength={800} required placeholder="How was your transfer? Please share your honest experience." />
+        <textarea name="comment" className={inputStyle + " min-h-32 resize-y"} value={comment} onChange={(event) => setComment(event.target.value)} minLength={5} maxLength={800} required placeholder="How was your trip? Please share your honest experience." />
         <span className="mt-1 block text-right text-xs font-normal text-slate-500">{comment.length}/800</span>
       </label>
       <fieldset className="rounded-xl bg-slate-50 p-4">
         <legend className="px-2 text-sm font-semibold">Private trip details</legend>
-        <p className="mb-3 text-sm text-slate-600">These details help us verify your transfer and are not published.</p>
+        <p className="mb-3 text-sm text-slate-600">These details help us verify your trip and are not published.</p>
         <div className="grid gap-4 sm:grid-cols-2">
-          <label className="text-sm font-semibold">Transfer date
+          <label className="text-sm font-semibold">Trip date
             <input type="date" name="tripDate" required className={inputStyle} />
           </label>
-          <label className="text-sm font-semibold">Route
+          <label className="text-sm font-semibold">Trip or tour
             <select name="route" defaultValue="" required className={inputStyle}>
-              <option value="" disabled>Select your route</option>
+              <option value="" disabled>Select your trip</option>
               {reviewRoutes.map((route) => <option key={route} value={route}>{route}</option>)}
             </select>
           </label>
@@ -79,7 +79,7 @@ export default function ReviewForm() {
       </fieldset>
       <label className="flex items-start gap-3 text-sm leading-relaxed">
         <input type="checkbox" name="consent" value="yes" required className="mt-1 size-5 shrink-0 accent-green-700" />
-        <span>I confirm that I completed this transfer and agree that my display name, country (if provided), rating and review may be published after verification.</span>
+        <span>I confirm that I completed this transfer or tour and agree that my display name, country (if provided), rating and review may be published after verification.</span>
       </label>
       {error && <p role="alert" className="rounded-lg bg-red-50 p-3 text-sm text-red-800">{error}</p>}
       <button type="submit" className="flex min-h-12 w-full items-center justify-center gap-2 rounded-xl bg-green-700 px-4 py-3 font-bold text-white hover:bg-green-800 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-green-700">

@@ -4,7 +4,7 @@ import ReviewForm from "../components/ReviewForm";
 
 export const metadata: Metadata = {
   title: "Leave a customer review | Santiago Valparaiso Transfer",
-  description: "Share feedback after your completed private transfer with Santiago Valparaiso Transfer.",
+  description: "Share feedback after your completed private transfer or tour with Santiago Valparaiso Transfer.",
   alternates: { canonical: "/leave-a-review" },
   robots: { index: false, follow: true },
 };
@@ -19,7 +19,7 @@ export default function LeaveAReviewPage() {
         </nav>
       </header>
       <div className="mx-auto max-w-2xl px-5 py-10 md:py-16">
-        <h1 className="text-3xl font-bold leading-tight md:text-4xl">How was your transfer?</h1>
+        <h1 className="text-3xl font-bold leading-tight md:text-4xl">How was your trip?</h1>
         <p className="mb-7 mt-3 leading-relaxed text-slate-600">Have you already travelled with us? Share your honest experience to help other travelers plan their trip.</p>
         <ReviewForm />
       </div>

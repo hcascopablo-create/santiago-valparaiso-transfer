@@ -6,7 +6,8 @@ test("only allowlisted public pages are tracked; query data is never passed", ()
   assert.equal(publicPage("/").page_location, "https://santiagovalparaisotransfer.cl/");
   assert.equal(publicPage("/valparaiso-to-santiago/").page_path, "/valparaiso-to-santiago");
   assert.equal(publicPage("/santiago-to-valparaiso-cruise-port").page_path, "/santiago-to-valparaiso-cruise-port");
-  for (const path of ["/review", "/confirmed", "/abc", "/?name=Alice", "/constructor"]) assert.equal(publicPage(path), null);
+  assert.equal(publicPage("/private-tours").page_path, "/private-tours");
+  for (const path of ["/review", "/confirmed", "/leave-a-review", "/abc", "/?name=Alice", "/constructor"]) assert.equal(publicPage(path), null);
 });
 test("only origin is retained from referring URLs", () => {
   assert.equal(referralOrigin("https://chatgpt.com/c/private-id?email=x"), "https://chatgpt.com");
@@ -21,6 +22,7 @@ test("contact events contain only predefined labels and public paths", () => {
   assert.equal(contactEvent("/", "home-floating", "wa.me").contact_type, "inquiry");
   assert.equal(contactEvent("/valparaiso-to-santiago", "valparaiso-to-santiago", "wa.me").contact_type, "route_inquiry");
   assert.equal(contactEvent("/santiago-to-valparaiso-cruise-port", "santiago-to-valparaiso-cruise-port", "wa.me").contact_type, "route_inquiry");
+  for (const source of ["tour-santiago", "tour-valparaiso", "tour-vina-del-mar", "tour-custom"]) assert.equal(contactEvent("/private-tours", source, "wa.me").contact_type, "tour_inquiry");
   assert.equal(contactEvent("/", "email=secret", "wa.me"), null);
   assert.equal(contactEvent("/", "home-booking", "malicious.example"), null);
   assert.equal(contactEvent("/review", "home-booking", "wa.me"), null);
