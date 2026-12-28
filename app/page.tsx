@@ -3,6 +3,7 @@
 "use client";
 import { FaWhatsapp } from "react-icons/fa";
 import Link from "next/link";
+import CustomerReviews from "./components/CustomerReviews";
 import { routes, transferFareLabel, whatsappUrl } from "./lib/transfer-routes";
 
 
@@ -94,9 +95,7 @@ const quickContact = whatsappUrl("Hello! I would like to ask about a private tra
   Valparaíso
 </h1>
 
-<div className="inline-block mt-4 bg-white/20 backdrop-blur-sm px-4 py-2 rounded-full text-white font-semibold">
-  ★ Rated 5 Stars by International Travelers
-</div>
+
 
               <p className="mt-8 text-xl text-white max-w-xl">
                 Private door-to-door transportation between
@@ -396,51 +395,7 @@ Available 24/7.
   </div>
 </section>
 
-<section className="bg-slate-100 py-20">
-
-
-
-
-  <div className="max-w-6xl mx-auto px-8">
-
-    <h2 className="text-4xl font-bold text-center mb-12">
-      Customer Reviews
-    </h2>
-
-    <div className="grid md:grid-cols-3 gap-8">
-
-      <div className="bg-blue p-6 rounded-3xl shadow">
-  <p className="text-slate-700">
-    "Excellent service. Driver arrived on time and the vehicle was very comfortable."
-  </p>
-
-  <p className="mt-4 font-bold text-slate-900">
-    ★★★★★ Michael - USA
-  </p>
-</div>
-
-      <div className="bg-blue p-6 rounded-3xl shadow">
-        <p className="text-slate-700">
-          "Easy booking process and great communication through WhatsApp."
-        </p>
-        <p className="mt-4 font-bold text-slate-900">
-          ★★★★★ Sarah - Australia
-        </p>
-      </div>
-
-      <div className="bg-blue p-6 rounded-3xl shadow">
-        <p className="text-slate-700">
-          "The best way to travel between Santiago and Valparaíso."
-        </p>
-        <p className="mt-4 font-bold text-slate-900">
-          ★★★★★ David - UK
-        </p>
-      </div>
-
-    </div>
-
-  </div>
-</section>
+<CustomerReviews />
 </footer>
 
 <a
