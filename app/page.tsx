@@ -4,6 +4,7 @@
 import { FaWhatsapp } from "react-icons/fa";
 import Link from "next/link";
 import CustomerReviews from "./components/CustomerReviews";
+import TourOverview from "./components/TourOverview";
 import { routes, transferFareLabel, whatsappUrl } from "./lib/transfer-routes";
 
 
@@ -104,6 +105,7 @@ Santiago, Valparaíso and Viña del Mar.
 Fixed price. Up to 4 passengers.
 Available 24/7.
               </p>
+              <Link href="/private-tours" className="mt-5 inline-flex items-center rounded-xl border border-white/70 bg-slate-900/55 px-5 py-3 font-semibold text-white hover:bg-slate-900">Explore private day tours in Chile</Link>
 
               <div className="mt-12 grid grid-cols-2 gap-6 max-w-lg">
 
@@ -376,7 +378,7 @@ Available 24/7.
 </section>
 
 
-<section className="bg-slate-50 py-20 text-slate-900">
+<section id="popular-routes" className="bg-slate-50 py-20 text-slate-900">
   <div className="max-w-6xl mx-auto px-8">
 
     <h2 className="text-4xl font-bold text-center mb-12">
@@ -395,6 +397,7 @@ Available 24/7.
   </div>
 </section>
 
+<TourOverview />
 <CustomerReviews />
 </footer>
 

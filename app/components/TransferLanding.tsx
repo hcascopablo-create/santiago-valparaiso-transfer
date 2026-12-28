@@ -87,6 +87,7 @@ export default function TransferLanding({ route }: { route: TransferRoute }) {
               <li key={other.slug}><Link href={"/" + other.slug} className="text-sky-200 underline underline-offset-4">{other.label}</Link></li>
             ))}
             <li><Link href="/" className="text-sky-200 underline underline-offset-4">Main page and reservation form</Link></li>
+            <li><Link href="/private-tours" className="text-sky-200 underline underline-offset-4">Private day tours in Central Chile</Link></li>
             <li><Link href="/leave-a-review" className="text-sky-200 underline underline-offset-4">Leave a review after your transfer</Link></li>
           </ul>
           <p className="mt-8 text-sm text-slate-300">Santiago Valparaíso Transfer · Chile · +56 9 3236 0009</p>

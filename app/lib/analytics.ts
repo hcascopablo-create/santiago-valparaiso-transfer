@@ -5,6 +5,7 @@ export const SITE_URL = "https://santiagovalparaisotransfer.cl";
 
 const titles: Record<string, string> = {
   "/": "Santiago Valparaiso Transfer",
+  "/private-tours": "Private day tours in Central Chile",
   "/santiago-to-valparaiso": "Santiago to Valparaiso",
   "/valparaiso-to-santiago": "Valparaiso to Santiago",
   "/valparaiso-cruise-port-to-santiago": "Valparaiso cruise port to Santiago",
@@ -13,6 +14,10 @@ const titles: Record<string, string> = {
 
 const sources: Record<string, string> = {
   "home-booking": "reservation_request",
+  "tour-santiago": "tour_inquiry",
+  "tour-valparaiso": "tour_inquiry",
+  "tour-vina-del-mar": "tour_inquiry",
+  "tour-custom": "tour_inquiry",
   "home-inquiry": "inquiry",
   "home-floating": "inquiry",
   "santiago-to-valparaiso": "route_inquiry",
