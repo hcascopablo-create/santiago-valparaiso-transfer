@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { FaWhatsapp } from "react-icons/fa";
-import { company, routes, siteUrl, whatsappUrl, type TransferRoute } from "../lib/transfer-routes";
+import { company, routes, siteUrl, transferFareUsd, transferFareLabel, whatsappUrl, type TransferRoute } from "../lib/transfer-routes";
 
 export default function TransferLanding({ route }: { route: TransferRoute }) {
   const contact = whatsappUrl(route.message, route.slug);
@@ -14,7 +14,7 @@ export default function TransferLanding({ route }: { route: TransferRoute }) {
     provider: { "@id": siteUrl + "/#organization" },
     areaServed: [{ "@type": "City", name: "Santiago" }, { "@type": "City", name: "Valparaíso" }],
     url: siteUrl + "/" + route.slug,
-    offers: { "@type": "Offer", price: "180", priceCurrency: "USD", url: siteUrl + "/" + route.slug },
+    offers: { "@type": "Offer", price: String(transferFareUsd), priceCurrency: "USD", url: siteUrl + "/" + route.slug },
   };
 
   return (
@@ -35,7 +35,7 @@ export default function TransferLanding({ route }: { route: TransferRoute }) {
           </div>
           <aside className="rounded-3xl bg-white p-7 text-slate-900 shadow-xl">
             <p className="text-sm font-semibold uppercase tracking-wide text-slate-600">Published fare</p>
-            <p className="mt-2 text-5xl font-bold text-blue-700">USD 180</p>
+            <p className="mt-2 text-5xl font-bold text-blue-700">{transferFareLabel}</p>
             <p className="mt-1 text-sm text-slate-600">Per vehicle, not per passenger</p>
             <ul className="my-6 space-y-3 border-y border-slate-200 py-5 text-sm font-medium">
               <li>Up to 4 passengers</li>

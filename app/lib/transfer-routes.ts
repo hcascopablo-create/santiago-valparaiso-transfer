@@ -4,6 +4,10 @@ export const siteUrl = "https://santiagovalparaisotransfer.cl";
 export const company = "Santiago Valparaiso Transfer";
 export const whatsappNumber = "56932360009";
 
+// Published fare per vehicle for the Santiago–Valparaíso routes.
+export const transferFareUsd = 250;
+export const transferFareLabel = `USD ${transferFareUsd}`;
+
 export type TransferRoute = {
   slug: string;
   label: string;
@@ -21,9 +25,9 @@ export const routes: TransferRoute[] = [
   {
     slug: "valparaiso-cruise-port-to-santiago",
     label: "Valparaiso cruise port to Santiago",
-    title: "Valparaiso Cruise Port to Santiago Private Transfer | USD 180",
+    title: `Valparaiso Cruise Port to Santiago Private Transfer | ${transferFareLabel}`,
     headline: "Private transfer from Valparaíso cruise port to Santiago",
-    description: "Arrange a private transfer after your cruise in Valparaiso to your accommodation in Santiago, Chile. USD 180 per vehicle, up to 4 passengers. Request your pickup on WhatsApp.",
+    description: `Arrange a private transfer after your cruise in Valparaiso to your accommodation in Santiago, Chile. ${transferFareLabel} per vehicle, up to 4 passengers. Request your pickup on WhatsApp.`,
     intro: "Disembarking in Valparaíso and heading to Santiago? Arrange your private vehicle in advance so you can travel directly to your hotel or other agreed destination without arranging transport on arrival. Confirm your meeting point and pickup time with us before your cruise arrives.",
     steps: [
       { title: "Share your cruise details", text: "Send your ship name, arrival date and estimated disembarkation time. We will confirm the pickup arrangements and availability with you." },
@@ -31,7 +35,7 @@ export const routes: TransferRoute[] = [
       { title: "Travel to your accommodation", text: "Provide your hotel or destination address in Santiago beforehand. Your private transfer is reserved for your group." },
     ],
     questions: [
-      { question: "What does a private cruise transfer cost?", answer: "Our published Santiago–Valparaíso transfer fare is USD 180 per vehicle for up to four passengers. Confirm your specific pickup and destination when requesting availability." },
+      { question: "What does a private cruise transfer cost?", answer: `Our published Santiago–Valparaíso transfer fare is ${transferFareLabel} per vehicle for up to four passengers. Confirm your specific pickup and destination when requesting availability.` },
       { question: "What if my ship arrives late?", answer: "Contact us on WhatsApp if your schedule changes so we can discuss a revised pickup time. Changes depend on availability and should be confirmed with us." },
       { question: "Can I bring my cruise luggage?", answer: "The vehicle accommodates up to four passengers and four suitcases. Please mention oversized luggage or special requirements before booking." },
       { question: "Is my transfer confirmed immediately?", answer: "No. Send your request on WhatsApp, and we will confirm the pickup details, price and availability before you travel." },
@@ -41,9 +45,9 @@ export const routes: TransferRoute[] = [
   {
     slug: "santiago-to-valparaiso",
     label: "Santiago to Valparaiso private transfer",
-    title: "Santiago to Valparaiso Private Transfer | USD 180 Per Vehicle",
+    title: `Santiago to Valparaiso Private Transfer | ${transferFareLabel} Per Vehicle`,
     headline: "Private transfer from Santiago to Valparaíso",
-    description: "Book a private door-to-door ride from your Santiago hotel or Airbnb to Valparaiso, Chile. USD 180 per vehicle, up to 4 passengers and 4 suitcases. Contact us on WhatsApp.",
+    description: `Book a private door-to-door ride from your Santiago hotel or Airbnb to Valparaiso, Chile. ${transferFareLabel} per vehicle, up to 4 passengers and 4 suitcases. Contact us on WhatsApp.`,
     intro: "Travel from your hotel or Airbnb in Santiago to Valparaíso in a private vehicle reserved for your group. Arrange your departure time and destination in advance rather than managing luggage on shared transportation.",
     steps: [
       { title: "Choose your pickup address", text: "Send us the name and address of your hotel or accommodation in Santiago, along with your preferred departure date and time." },
@@ -51,7 +55,7 @@ export const routes: TransferRoute[] = [
       { title: "Confirm the booking", text: "We will coordinate the details and availability by WhatsApp before your travel date." },
     ],
     questions: [
-      { question: "Is the price per person or per vehicle?", answer: "The published fare is USD 180 per vehicle for this route, not per passenger. The vehicle is reserved for your group of up to four people." },
+      { question: "Is the price per person or per vehicle?", answer: `The published fare is ${transferFareLabel} per vehicle for this route, not per passenger. The vehicle is reserved for your group of up to four people.` },
       { question: "Can I travel with luggage?", answer: "Yes, the published capacity is four passengers and four suitcases. Let us know in advance if you have special or oversized items." },
       { question: "Can I choose the pickup time?", answer: "The service accepts advance reservation requests 24/7. We confirm your requested departure time based on availability." },
       { question: "Can I travel from my hotel to a cruise departure?", answer: "Tell us your ship name and boarding schedule so we can agree on the destination, time and pickup details for your trip to Valparaíso." },
@@ -61,9 +65,9 @@ export const routes: TransferRoute[] = [
   {
     slug: "valparaiso-to-santiago",
     label: "Valparaiso to Santiago private transfer",
-    title: "Valparaiso to Santiago Private Transfer | USD 180 Per Vehicle",
+    title: `Valparaiso to Santiago Private Transfer | ${transferFareLabel} Per Vehicle`,
     headline: "Private transfer from Valparaíso to Santiago",
-    description: "Private door-to-door transportation from Valparaiso to Santiago, Chile. Fixed USD 180 per vehicle for up to 4 passengers. Request availability via WhatsApp.",
+    description: `Private door-to-door transportation from Valparaiso to Santiago, Chile. Fixed ${transferFareLabel} per vehicle for up to 4 passengers. Request availability via WhatsApp.`,
     intro: "Leaving Valparaíso after your stay on the coast? Reserve a private transfer to Santiago, whether you are continuing your holiday or returning to the city. You can arrange your preferred pickup address, departure time and Santiago destination directly with us.",
     steps: [
       { title: "Send your Valparaíso pickup address", text: "Provide the name and address of your hotel or accommodation and your travel date. If the property has restricted vehicle access, please tell us in advance." },
@@ -71,7 +75,7 @@ export const routes: TransferRoute[] = [
       { title: "Reserve through WhatsApp", text: "Send the number of passengers and suitcases so we can confirm your private vehicle and pickup arrangements." },
     ],
     questions: [
-      { question: "How much is a private transfer from Valparaíso to Santiago?", answer: "The published price is USD 180 per vehicle, for up to four passengers and four suitcases." },
+      { question: "How much is a private transfer from Valparaíso to Santiago?", answer: `The published price is ${transferFareLabel} per vehicle, for up to four passengers and four suitcases.` },
       { question: "Will I share the vehicle with other travelers?", answer: "No. This is a private transfer reserved for your group." },
       { question: "Can I book if I am not staying at a hotel?", answer: "Yes, provide the requested pickup address and we will confirm a suitable meeting point and destination." },
       { question: "Is this service available for cruise passengers?", answer: "Yes, see our cruise port transfer page for the information to send us about your ship and disembarkation arrangements." },
@@ -81,9 +85,9 @@ export const routes: TransferRoute[] = [
   {
     slug: "santiago-to-valparaiso-cruise-port",
     label: "Santiago hotel to Valparaiso cruise port",
-    title: "Santiago Hotel to Valparaiso Cruise Port Transfer | USD 180",
+    title: `Santiago Hotel to Valparaiso Cruise Port Transfer | ${transferFareLabel}`,
     headline: "Private transfer from your Santiago hotel to Valparaíso cruise port",
-    description: "Joining a cruise in Valparaiso, Chile? Pre-book a private ride from your Santiago accommodation to the agreed cruise passenger drop-off point. USD 180 per vehicle.",
+    description: `Joining a cruise in Valparaiso, Chile? Pre-book a private ride from your Santiago accommodation to the agreed cruise passenger drop-off point. ${transferFareLabel} per vehicle.`,
     intro: "Starting your cruise in Valparaíso? Arrange a private transfer from your hotel or Airbnb in Santiago before embarkation day. Tell us your ship, your boarding window and your luggage so we can agree on a pickup time and passenger drop-off point with you.",
     steps: [
       { title: "Check your cruise documents", text: "Verify that your departure port is Valparaíso, Chile. Some itineraries and booking websites use Santiago in the port name. Valparaíso and San Antonio are different ports; check the terminal and passenger access instructions issued by your cruise line." },
@@ -91,7 +95,7 @@ export const routes: TransferRoute[] = [
       { title: "Confirm your private transfer", text: "Tell us your group size and baggage requirements. We will confirm availability, fare, meeting details and the agreed passenger drop-off point on WhatsApp before your trip." },
     ],
     questions: [
-      { question: "Is the USD 180 fare per person or for the whole vehicle?", answer: "USD 180 is the published fare for the vehicle, not for each traveler. It accommodates up to four passengers and four suitcases. Confirm the details and availability before travel." },
+      { question: `Is the ${transferFareLabel} fare per person or for the whole vehicle?`, answer: `${transferFareLabel} is the published fare for the vehicle, not for each traveler. It accommodates up to four passengers and four suitcases. Confirm the details and availability before travel.` },
       { question: "How early should I leave Santiago to board my cruise?", answer: "Work backward from the cruise line's required boarding time, allowing for traffic, check-in and baggage handling. Send us your boarding window so we can agree on a pickup time. Travel times can vary, so confirm your plan in advance. An exact arrival time cannot be guaranteed." },
       { question: "Where will I be dropped off?", answer: "We will agree on a passenger drop-off point according to your cruise line's instructions and the port's access rules. A vehicle may not be able to enter restricted dock areas." },
       { question: "Do you offer a transfer from the cruise port back to Santiago?", answer: "Yes. If you are disembarking in Valparaíso instead, see the Valparaiso cruise port to Santiago option in the links below." },

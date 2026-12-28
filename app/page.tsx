@@ -3,7 +3,7 @@
 "use client";
 import { FaWhatsapp } from "react-icons/fa";
 import Link from "next/link";
-import { routes, whatsappUrl } from "./lib/transfer-routes";
+import { routes, transferFareLabel, whatsappUrl } from "./lib/transfer-routes";
 
 
 import { useState } from "react";
@@ -235,7 +235,7 @@ Available 24/7.
                   </p>
 
                  <p className="text-6xl font-extrabold text-blue-700">
-  USD 180
+  {transferFareLabel}
 </p>
 
 <p className="text-sm text-gray-500">
@@ -295,7 +295,7 @@ Available 24/7.
 
   <div className="mt-10">
     <p className="text-5xl font-bold text-white">
-      USD 180
+      {transferFareLabel}
     </p>
 
     <div className="mt-6 flex justify-center gap-6 text-gray-300 text-sm">
@@ -340,7 +340,7 @@ Available 24/7.
           Fixed Price
         </h3>
         <p>
-          No hidden fees. USD 180 per vehicle.
+          No hidden fees. {transferFareLabel} per vehicle.
         </p>
       </div>
 
