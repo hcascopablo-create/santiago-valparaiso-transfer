@@ -1,0 +1,31 @@
+import assert from "node:assert/strict";
+import { test } from "node:test";
+import { publicPage, contactEvent, referralOrigin, isProduction } from "../app/lib/analytics.ts";
+
+test("only the four public pages are tracked; query data is never passed", () => {
+  assert.equal(publicPage("/").page_location, "https://santiagovalparaisotransfer.cl/");
+  assert.equal(publicPage("/valparaiso-to-santiago/").page_path, "/valparaiso-to-santiago");
+  for (const path of ["/review", "/confirmed", "/abc", "/?name=Alice", "/constructor"]) assert.equal(publicPage(path), null);
+});
+test("only origin is retained from referring URLs", () => {
+  assert.equal(referralOrigin("https://chatgpt.com/c/private-id?email=x"), "https://chatgpt.com");
+  assert.equal(referralOrigin("https://www.google.com/search?q=private"), "https://www.google.com");
+  assert.equal(referralOrigin(""), "");
+  assert.equal(referralOrigin("javascript:alert(1)"), "");
+});
+test("contact events contain only predefined labels and public paths", () => {
+  const data = contactEvent("/", "home-booking", "wa.me");
+  assert.equal(data.contact_type, "reservation_request");
+  assert.equal(data.contact_source, "home-booking");
+  assert.equal(contactEvent("/", "home-floating", "wa.me").contact_type, "inquiry");
+  assert.equal(contactEvent("/valparaiso-to-santiago", "valparaiso-to-santiago", "wa.me").contact_type, "route_inquiry");
+  assert.equal(contactEvent("/", "email=secret", "wa.me"), null);
+  assert.equal(contactEvent("/", "home-booking", "malicious.example"), null);
+  assert.equal(contactEvent("/review", "home-booking", "wa.me"), null);
+});
+test("Netlify previews and localhost cannot pollute live reporting", () => {
+  assert.equal(isProduction("santiagovalparaisotransfer.cl"), true);
+  assert.equal(isProduction("www.santiagovalparaisotransfer.cl"), true);
+  assert.equal(isProduction("localhost"), false);
+  assert.equal(isProduction("svt.netlify.app"), false);
+});
