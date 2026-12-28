@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import AnalyticsConsent from "./components/AnalyticsConsent";
+import { transferFareLabel } from "./lib/transfer-routes";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -20,7 +21,7 @@ export const metadata: Metadata = {
   ),
 
   title:
-    "Private Transfers Santiago & Valparaiso, Chile | USD 180",
+    `Private Transfers Santiago & Valparaiso, Chile | ${transferFareLabel}`,
 
   description:
     "Book a private door-to-door transfer between Santiago, Valparaiso and Viña del Mar, Chile. Fixed price, personalized transportation and 24/7 availability with advance reservation.",

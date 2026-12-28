@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { transferFareLabel } from "../lib/transfer-routes";
 
 export const metadata: Metadata = { title: "Reservation information", robots: { index: false, follow: false }, alternates: { canonical: "/confirmed" } };
 
@@ -50,7 +51,7 @@ export default function ConfirmedPage() {
             <p>Up to 4 Suitcases</p>
 
             <p className="mt-6 text-2xl font-bold text-blue-700">
-              USD 150
+              {transferFareLabel}
             </p>
 
           </div>

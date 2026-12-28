@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { transferFareLabel } from "../lib/transfer-routes";
 
 export const metadata: Metadata = { title: "Review your transfer", robots: { index: false, follow: false }, alternates: { canonical: "/review" } };
 
@@ -45,7 +46,7 @@ export default function ReviewPage() {
             <div className="mt-8 text-right">
 
               <p className="text-4xl font-bold text-blue-700">
-                USD 180
+                {transferFareLabel}
               </p>
 
             </div>
@@ -82,7 +83,7 @@ export default function ReviewPage() {
     rel="noopener noreferrer"
     className="block text-center w-full bg-blue-600 text-white py-3 rounded-xl font-bold"
   >
-    Pay USD 180
+    Pay {transferFareLabel}
   </a>
 
 </div>
