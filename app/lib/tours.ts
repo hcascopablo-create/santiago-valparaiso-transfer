@@ -1,5 +1,6 @@
 export type PrivateTour = {
   id: string;
+  slug: string;
   name: string;
   location: string;
   rateUsd: number | null;
@@ -17,6 +18,7 @@ export const tourExcludes = "Admissions, meals and tastings are not included.";
 export const privateTours: PrivateTour[] = [
   {
     id: "tour-santiago",
+    slug: "santiago-city-tour",
     name: "Santiago Private Day Tour",
     location: "Santiago, Chile",
     rateUsd: 380,
@@ -26,6 +28,7 @@ export const privateTours: PrivateTour[] = [
   },
   {
     id: "tour-valparaiso",
+    slug: "valparaiso-day-trip",
     name: "Valparaíso Private Day Tour",
     location: "Santiago to Valparaíso & return",
     rateUsd: 450,
@@ -35,6 +38,7 @@ export const privateTours: PrivateTour[] = [
   },
   {
     id: "tour-vina-del-mar",
+    slug: "vina-del-mar-day-trip",
     name: "Viña del Mar Private Day Tour",
     location: "Santiago to Viña del Mar & return",
     rateUsd: 450,
@@ -44,6 +48,7 @@ export const privateTours: PrivateTour[] = [
   },
   {
     id: "tour-custom",
+    slug: "wine-and-custom-tours",
     name: "Wine Country & Custom Tours",
     location: "Central Chile",
     rateUsd: null,
@@ -52,6 +57,10 @@ export const privateTours: PrivateTour[] = [
     ideas: ["Vineyards in the Casablanca or Maipo valleys", "Other towns and destinations in central Chile", "Multi-stop itineraries and special interests"],
   },
 ];
+
+export function tourDetailPath(tour: PrivateTour) {
+  return tourPath + "/" + tour.slug;
+}
 
 export function tourRate(tour: PrivateTour) {
   return tour.rateUsd === null ? "Request a quote" : "USD " + tour.rateUsd;

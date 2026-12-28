@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { privateTours, tourPath, tourRate, tourRateBasis, tourIncludes } from "../lib/tours";
+import { privateTours, tourPath, tourDetailPath, tourRate, tourRateBasis, tourIncludes } from "../lib/tours";
 
 export default function TourOverview() {
   return (
@@ -14,7 +14,7 @@ export default function TourOverview() {
         </div>
         <div className="mt-8 grid gap-5 sm:grid-cols-2">
           {privateTours.map((tour) => (
-            <Link key={tour.id} href={tourPath+"#"+tour.id} className="rounded-2xl border border-slate-200 bg-slate-50 p-6 hover:border-blue-600 hover:bg-blue-50/40">
+            <Link key={tour.id} href={tourDetailPath(tour)} className="rounded-2xl border border-slate-200 bg-slate-50 p-6 hover:border-blue-600 hover:bg-blue-50/40">
               <p className="text-xs font-semibold uppercase tracking-wide text-slate-500">{tour.location}</p>
               <h3 className="mt-3 text-xl font-bold">{tour.name}</h3>
               <p className="mt-4 text-3xl font-bold text-blue-700">{tourRate(tour)}</p>
