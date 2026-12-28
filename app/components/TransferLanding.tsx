@@ -59,6 +59,11 @@ export default function TransferLanding({ route }: { route: TransferRoute }) {
             </li>
           ))}
         </ol>
+        {route.planningReference && (
+          <p className="mt-6 text-sm leading-relaxed text-slate-600">
+            Check the <a href={route.planningReference.url} target="_blank" rel="noopener noreferrer" className="font-semibold text-blue-700 underline underline-offset-4">{route.planningReference.label}</a> as a planning reference, and follow your cruise line&apos;s latest boarding instructions.
+          </p>
+        )}
       </section>
       <section className="bg-slate-50 px-6 py-14">
         <div className="mx-auto max-w-4xl">

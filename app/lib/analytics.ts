@@ -8,6 +8,7 @@ const titles: Record<string, string> = {
   "/santiago-to-valparaiso": "Santiago to Valparaiso",
   "/valparaiso-to-santiago": "Valparaiso to Santiago",
   "/valparaiso-cruise-port-to-santiago": "Valparaiso cruise port to Santiago",
+  "/santiago-to-valparaiso-cruise-port": "Santiago hotel to Valparaiso cruise port",
 };
 
 const sources: Record<string, string> = {
@@ -17,6 +18,7 @@ const sources: Record<string, string> = {
   "santiago-to-valparaiso": "route_inquiry",
   "valparaiso-to-santiago": "route_inquiry",
   "valparaiso-cruise-port-to-santiago": "route_inquiry",
+  "santiago-to-valparaiso-cruise-port": "route_inquiry",
 };
 
 export function publicPage(pathname: string) {

@@ -384,7 +384,7 @@ Available 24/7.
       Popular Routes
     </h2>
 
-    <div className="grid md:grid-cols-3 gap-6">
+    <div className="grid md:grid-cols-2 gap-6">
       {routes.map((item) => (
         <Link key={item.slug} href={"/" + item.slug} className="rounded-2xl border border-slate-200 bg-white p-6 text-slate-900 shadow-sm hover:border-blue-600 hover:shadow-md">
           <h3 className="text-xl font-bold">{item.label}</h3>
