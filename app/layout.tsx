@@ -19,7 +19,7 @@ export const metadata: Metadata = {
   ),
 
   title:
-    "Private Transfer Santiago & Valparaiso, Chile | USD 180",
+    "Private Transfers Santiago & Valparaiso, Chile | USD 180",
 
   description:
     "Book a private door-to-door transfer between Santiago, Valparaiso and Viña del Mar, Chile. Fixed price, personalized transportation and 24/7 availability with advance reservation.",

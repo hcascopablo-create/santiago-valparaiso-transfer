@@ -1,3 +1,7 @@
+import type { Metadata } from "next";
+
+export const metadata: Metadata = { title: "Reservation information", robots: { index: false, follow: false }, alternates: { canonical: "/confirmed" } };
+
 export default function ConfirmedPage() {
   return (
     <main className="min-h-screen bg-slate-50">

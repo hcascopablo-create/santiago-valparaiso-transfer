@@ -2,6 +2,8 @@
 
 "use client";
 import { FaWhatsapp } from "react-icons/fa";
+import Link from "next/link";
+import { routes, whatsappUrl } from "./lib/transfer-routes";
 
 
 import { useState } from "react";
@@ -36,7 +38,10 @@ Suitcases: ${suitcases}
 Email: ${email}
 
 WhatsApp: ${whatsapp}
+
+Source: website / home booking form
 `);
+const quickContact = whatsappUrl("Hello! I would like to ask about a private transfer in Chile.", "home quick contact");
   return (
     <main>
       
@@ -81,13 +86,13 @@ WhatsApp: ${whatsapp}
                 Private Transfer
               </p>
 
-      <h2 className="mt-4 text-4xl md:text-7xl font-bold text-white leading-tight">
-  Private Transfer
+      <h1 className="mt-4 text-4xl md:text-7xl font-bold text-white leading-tight">
+  Private Transfers
   <br />
-  Santiago to
+  Santiago &amp;
   <br />
   Valparaíso
-</h2>
+</h1>
 
 <div className="inline-block mt-4 bg-white/20 backdrop-blur-sm px-4 py-2 rounded-full text-white font-semibold">
   ★ Rated 5 Stars by International Travelers
@@ -245,10 +250,13 @@ Available 24/7.
   href={`https://wa.me/56932360009?text=${whatsappMessage}`}
   target="_blank"
   rel="noopener noreferrer"
+  data-svt-event="whatsapp_click"
+  data-svt-source="home-booking"
   className="block text-center w-full mt-6 bg-slate-900 hover:bg-slate-800 text-white py-4 rounded-xl font-bold"
 >
   Request Reservation
 </a>
+              <p className="mt-3 text-center text-sm text-slate-600">Prefer to ask first? <a href={quickContact} target="_blank" rel="noopener noreferrer" data-svt-event="whatsapp_click" data-svt-source="home-inquiry" className="font-semibold text-green-700 underline">Chat with us on WhatsApp</a></p>
 
             </div>
 
@@ -369,29 +377,22 @@ Available 24/7.
 </section>
 
 
-<section className="bg-slate-50 py-20">
+<section className="bg-slate-50 py-20 text-slate-900">
   <div className="max-w-6xl mx-auto px-8">
 
     <h2 className="text-4xl font-bold text-center mb-12">
       Popular Routes
     </h2>
 
-    <div className="grid md:grid-cols-3 gap-8">
-
-      <div className="bg-red p-6 rounded-2xl shadow">
-        Santiago Airport → Valparaíso
-      </div>
-
-      <div className="bg-red p-6 rounded-2xl shadow">
-        Santiago Airport → Viña del Mar
-      </div>
-
-      <div className="bg-red p-6 rounded-2xl shadow">
-        Santiago Downtown → Cruise Port
-      </div>
-
+    <div className="grid md:grid-cols-3 gap-6">
+      {routes.map((item) => (
+        <Link key={item.slug} href={"/" + item.slug} className="rounded-2xl border border-slate-200 bg-white p-6 text-slate-900 shadow-sm hover:border-blue-600 hover:shadow-md">
+          <h3 className="text-xl font-bold">{item.label}</h3>
+          <p className="mt-3 text-sm leading-relaxed text-slate-600">{item.description}</p>
+          <span className="mt-4 inline-block font-semibold text-blue-700">Transfer details &amp; booking</span>
+        </Link>
+      ))}
     </div>
-
   </div>
 </section>
 
@@ -443,9 +444,12 @@ Available 24/7.
 </footer>
 
 <a
-  href={`https://wa.me/56932360009?text=${whatsappMessage}`}
+  href={quickContact}
   target="_blank"
   rel="noopener noreferrer"
+  aria-label="Ask about a transfer on WhatsApp"
+  data-svt-event="whatsapp_click"
+  data-svt-source="home-floating"
   className="fixed bottom-6 right-6 bg-green-500 hover:bg-green-600 text-white w-16 h-16 rounded-full shadow-xl flex items-center justify-center z-50"
 >
   <FaWhatsapp size={34} />
