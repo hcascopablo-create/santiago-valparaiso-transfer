@@ -3,6 +3,7 @@
 "use client";
 import { FaWhatsapp } from "react-icons/fa";
 import Link from "next/link";
+import BrandLogo from "./components/BrandLogo";
 import CustomerReviews from "./components/CustomerReviews";
 import TourOverview from "./components/TourOverview";
 import { routes, transferFareLabel, whatsappUrl } from "./lib/transfer-routes";
@@ -62,13 +63,7 @@ const quickContact = whatsappUrl("Hello! I would like to ask about a private tra
         <header className="relative z-20">
           <div className="max-w-7xl mx-auto px-8 py-6 flex justify-between items-center">
 
-           <div>
-  <img
-    src="/logo.png"
-    alt="Santiago Valparaiso Transfer"
-    className="h-48 w-auto"
-  />
-</div>
+            <BrandLogo prominent />
 
            
           </div>

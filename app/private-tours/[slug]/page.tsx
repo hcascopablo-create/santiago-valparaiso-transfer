@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import Link from "next/link";
+import BrandLogo from "../../components/BrandLogo";
 import { FaWhatsapp } from "react-icons/fa";
 import { company, siteUrl, whatsappUrl } from "../../lib/transfer-routes";
 import { privateTours, tourDetailPath, tourExcludes, tourIncludes, tourMessage, tourPath, tourRate, tourRateBasis } from "../../lib/tours";
@@ -83,7 +84,7 @@ export default async function TourDetailPage({ params }: Props) {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumb).replace(/</g, "\\u003c") }} />
       <header className="border-b border-slate-200 bg-white">
         <nav aria-label="Main navigation" className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-6 py-5">
-          <Link href="/" className="text-xl font-bold">{company}</Link>
+          <BrandLogo />
           <Link href={tourPath} className="font-semibold text-blue-700 underline underline-offset-4">All private tours</Link>
         </nav>
       </header>

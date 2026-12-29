@@ -1,6 +1,7 @@
 import Link from "next/link";
+import BrandLogo from "./BrandLogo";
 import { FaWhatsapp } from "react-icons/fa";
-import { company, routes, siteUrl, transferFareUsd, transferFareLabel, whatsappUrl, type TransferRoute } from "../lib/transfer-routes";
+import { routes, siteUrl, transferFareUsd, transferFareLabel, whatsappUrl, type TransferRoute } from "../lib/transfer-routes";
 
 export default function TransferLanding({ route }: { route: TransferRoute }) {
   const contact = whatsappUrl(route.message, route.slug);
@@ -22,7 +23,7 @@ export default function TransferLanding({ route }: { route: TransferRoute }) {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(service).replace(/</g, "\\u003c") }} />
       <header className="border-b border-slate-200">
         <nav aria-label="Main navigation" className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-6 py-5">
-          <Link href="/" className="font-bold text-xl">{company}</Link>
+          <BrandLogo />
           <a href={contact} target="_blank" rel="noopener noreferrer" data-svt-event="whatsapp_click" data-svt-source={route.slug} className="inline-flex items-center gap-2 rounded-xl bg-green-700 px-5 py-3 font-semibold text-white hover:bg-green-800"><FaWhatsapp aria-hidden="true" /> Contact us</a>
         </nav>
       </header>

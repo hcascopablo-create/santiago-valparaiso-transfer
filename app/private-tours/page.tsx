@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import BrandLogo from "../components/BrandLogo";
 import { FaWhatsapp } from "react-icons/fa";
 import { company, siteUrl, whatsappUrl } from "../lib/transfer-routes";
 import { privateTours, tourMessage, tourPath, tourDetailPath, tourRate, tourRateBasis, tourIncludes, tourExcludes } from "../lib/tours";
@@ -41,7 +42,7 @@ export default function PrivateToursPage() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{__html: JSON.stringify(service).replace(/</g, "\\u003c")}} />
       <header className="border-b border-slate-200 bg-white">
         <nav aria-label="Main navigation" className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-6 py-5">
-          <Link href="/" className="text-xl font-bold">{company}</Link>
+          <BrandLogo />
           <Link href="/#popular-routes" className="text-sm font-semibold text-blue-700 underline underline-offset-4">Private transfers</Link>
         </nav>
       </header>

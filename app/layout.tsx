@@ -72,7 +72,7 @@ const structuredData = {
         "https://santiagovalparaisotransfer.cl/#organization",
       name: "Santiago Valparaiso Transfer",
       url: "https://santiagovalparaisotransfer.cl/",
-      logo: "https://santiagovalparaisotransfer.cl/logo.png",
+      logo: "https://santiagovalparaisotransfer.cl/logo-mark.png",
       description:
         "Private transportation service in Chile specializing in pre-booked transfers between Santiago, Valparaiso and Viña del Mar.",
     },

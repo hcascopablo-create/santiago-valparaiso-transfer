@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import BrandLogo from "../components/BrandLogo";
 import ReviewForm from "../components/ReviewForm";
 
 export const metadata: Metadata = {
@@ -14,7 +15,7 @@ export default function LeaveAReviewPage() {
     <main className="min-h-screen bg-slate-100 text-slate-900">
       <header className="border-b border-slate-200 bg-white">
         <nav aria-label="Main navigation" className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-6 py-5">
-          <Link href="/" className="text-lg font-bold">Santiago Valparaiso Transfer</Link>
+          <BrandLogo />
           <Link href="/#customer-reviews" className="text-sm font-semibold text-blue-700 underline underline-offset-4">Back to customer reviews</Link>
         </nav>
       </header>
