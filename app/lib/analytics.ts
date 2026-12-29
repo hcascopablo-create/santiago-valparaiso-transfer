@@ -5,6 +5,11 @@ export const SITE_URL = "https://santiagovalparaisotransfer.cl";
 
 const titles: Record<string, string> = {
   "/": "Santiago Valparaiso Transfer",
+  "/airport-transfers": "Santiago Airport private transfers",
+  "/airport-transfers/santiago": "Santiago Airport to Santiago private transfer",
+  "/airport-transfers/valparaiso": "Santiago Airport to Valparaiso private transfer",
+  "/airport-transfers/vina-del-mar": "Santiago Airport to Vina del Mar private transfer",
+  "/airport-transfers/custom-destination": "Santiago Airport custom private transfer",
   "/private-tours": "Private day tours in Central Chile",
   "/private-tours/santiago-city-tour": "Private Santiago city tour",
   "/private-tours/valparaiso-day-trip": "Valparaiso private day trip",
@@ -18,6 +23,18 @@ const titles: Record<string, string> = {
 
 const sources: Record<string, string> = {
   "home-booking": "reservation_request",
+  "airport-santiago-arrival": "airport_transfer_request",
+  "airport-santiago-departure": "airport_transfer_request",
+  "airport-santiago-round-trip": "airport_transfer_request",
+  "airport-valparaiso-arrival": "airport_transfer_request",
+  "airport-valparaiso-departure": "airport_transfer_request",
+  "airport-valparaiso-round-trip": "airport_transfer_request",
+  "airport-vina-del-mar-arrival": "airport_transfer_request",
+  "airport-vina-del-mar-departure": "airport_transfer_request",
+  "airport-vina-del-mar-round-trip": "airport_transfer_request",
+  "airport-custom-destination-arrival": "airport_transfer_request",
+  "airport-custom-destination-departure": "airport_transfer_request",
+  "airport-custom-destination-round-trip": "airport_transfer_request",
   "tour-santiago": "tour_inquiry",
   "tour-valparaiso": "tour_inquiry",
   "tour-vina-del-mar": "tour_inquiry",

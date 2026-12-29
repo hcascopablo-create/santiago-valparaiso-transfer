@@ -4,6 +4,7 @@
 import { FaWhatsapp } from "react-icons/fa";
 import Link from "next/link";
 import BrandLogo from "./components/BrandLogo";
+import AirportOverview from "./components/AirportOverview";
 import CustomerReviews from "./components/CustomerReviews";
 import TourOverview from "./components/TourOverview";
 import { routes, transferFareLabel, whatsappUrl } from "./lib/transfer-routes";
@@ -100,6 +101,7 @@ Santiago, Valparaíso and Viña del Mar.
 Fixed price. Up to 4 passengers.
 Available 24/7.
               </p>
+              <Link href="/airport-transfers" className="mt-5 mr-3 inline-flex items-center rounded-xl border border-teal-100 bg-teal-800 px-5 py-3 font-bold text-white hover:bg-teal-900">Airport transfers from USD 45</Link>
               <Link href="/private-tours" className="mt-5 inline-flex items-center rounded-xl border border-white/70 bg-slate-900/55 px-5 py-3 font-semibold text-white hover:bg-slate-900">Explore private day tours in Chile</Link>
 
               <div className="mt-12 grid grid-cols-2 gap-6 max-w-lg">
@@ -135,6 +137,7 @@ Available 24/7.
 <p className="text-gray-500 mt-2 mb-8">
   Santiago ↔ Valparaíso • Private Service
 </p>
+<Link href="/airport-transfers" className="mb-5 flex min-h-11 items-center justify-center rounded-xl border border-teal-700 bg-teal-50 px-3 py-3 text-center text-sm font-semibold text-teal-900 hover:bg-teal-100">Arriving at or leaving from the airport? Book SCL transfer</Link>
 
               <div className="space-y-4">
 
@@ -273,7 +276,7 @@ Available 24/7.
 
         <p className="text-gray-300">
           Private transportation between
-          Santiago and Valparaíso.
+          Santiago and Valparaíso, plus airport transfers and private tours.
         </p>
       </div>
 
@@ -290,6 +293,7 @@ Available 24/7.
   </ul>
 
   <div className="mt-10">
+    <p className="text-sm font-semibold text-gray-300">Santiago ↔ Valparaíso · one way</p>
     <p className="text-5xl font-bold text-white">
       {transferFareLabel}
     </p>
@@ -336,7 +340,7 @@ Available 24/7.
           Fixed Price
         </h3>
         <p>
-          No hidden fees. {transferFareLabel} per vehicle.
+          {transferFareLabel} per vehicle on the published city-to-city route. Airport transfer fares are listed separately.
         </p>
       </div>
 
@@ -392,6 +396,7 @@ Available 24/7.
   </div>
 </section>
 
+<AirportOverview />
 <TourOverview />
 <CustomerReviews />
 </footer>

@@ -24,7 +24,7 @@ export const metadata: Metadata = {
     `Private Transfers Santiago & Valparaiso, Chile | ${transferFareLabel}`,
 
   description:
-    "Book a private door-to-door transfer between Santiago, Valparaiso and Viña del Mar, Chile. Fixed price, personalized transportation and 24/7 availability with advance reservation.",
+    "Book private transfers between Santiago, Valparaíso and Viña del Mar, including Santiago Airport (SCL) arrivals and departures from USD 45. Private tours also available.",
 
   applicationName: "Santiago Valparaiso Transfer",
 
@@ -74,7 +74,7 @@ const structuredData = {
       url: "https://santiagovalparaisotransfer.cl/",
       logo: "https://santiagovalparaisotransfer.cl/logo-mark.png",
       description:
-        "Private transportation service in Chile specializing in pre-booked transfers between Santiago, Valparaiso and Viña del Mar.",
+        "Private transportation service in Chile specializing in pre-booked airport transfers, city-to-city rides between Santiago, Valparaíso and Viña del Mar, and private tours.",
     },
     {
       "@type": "WebSite",
