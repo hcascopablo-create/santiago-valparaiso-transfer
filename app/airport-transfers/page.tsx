@@ -7,7 +7,7 @@ import { airportDestinations, airportDestinationPath, airportName, airportPath }
 import { company, siteUrl } from "../lib/transfer-routes";
 
 const title = "Santiago Airport Transfers (SCL) | Private Rides from USD 45";
-const description = "Pre-book a private airport transfer between Santiago Airport (SCL) and Santiago (USD 45), Valparaíso or Viña del Mar (USD 250 one way). Return and round-trip quotes available. Up to 4 passengers.";
+const description = "Private SCL airport transfers: Santiago USD 45; Valparaíso or Viña del Mar USD 250 one way per vehicle. Up to 4 passengers. Round trips by quotation.";
 const canonical = siteUrl + airportPath;
 
 export const metadata: Metadata = {

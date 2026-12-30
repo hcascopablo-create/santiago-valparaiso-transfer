@@ -3,7 +3,6 @@ import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import AnalyticsConsent from "./components/AnalyticsConsent";
-import { transferFareLabel } from "./lib/transfer-routes";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -21,10 +20,10 @@ export const metadata: Metadata = {
   ),
 
   title:
-    `Private Transfers Santiago & Valparaiso, Chile | ${transferFareLabel}`,
+    "Santiago Valparaíso Transfer | Private Transfers & Tours",
 
   description:
-    "Book private transfers between Santiago, Valparaíso and Viña del Mar, including Santiago Airport (SCL) arrivals and departures from USD 45. Private tours also available.",
+    "Private transfers in Chile: Santiago, Valparaíso, Viña del Mar and SCL airport. Cruise port rides and private tours. Up to 4 passengers. Request via WhatsApp.",
 
   applicationName: "Santiago Valparaiso Transfer",
 
