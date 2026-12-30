@@ -43,7 +43,7 @@ const details: Record<string, Detail> = {
   "tour-valparaiso": {
     headline: "Private Valparaíso day trip from Santiago",
     title: "Private Valparaíso Day Trip from Santiago | USD 450 Round Trip",
-    description: "Visit Valparaíso from Santiago in a private vehicle with driver and guide. USD 450 round trip for up to 4 passengers. Plan hillside walks, viewpoints and your return.",
+    description: "Private day trip from Santiago to Valparaíso with driver and guide. USD 450 round trip per vehicle, up to 4 passengers. Plan your sightseeing.",
     intro: "Head from Santiago to the Pacific coast for a day of colorful streets, port-city history and viewpoints. Travel with your group in a private vehicle and agree on the sightseeing stops and return time before departure.",
     areas: ["Santiago", "Valparaíso"],
     itineraryTitle: "Ideas for your Valparaíso day trip",

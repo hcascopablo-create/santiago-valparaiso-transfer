@@ -27,7 +27,7 @@ export const routes: TransferRoute[] = [
     label: "Valparaiso cruise port to Santiago",
     title: `Valparaiso Cruise Port to Santiago Private Transfer | ${transferFareLabel}`,
     headline: "Private transfer from Valparaíso cruise port to Santiago",
-    description: `Arrange a private transfer after your cruise in Valparaiso to your accommodation in Santiago, Chile. ${transferFareLabel} per vehicle, up to 4 passengers. Request your pickup on WhatsApp.`,
+    description: `Private transfer from Valparaíso cruise port to your Santiago hotel. ${transferFareLabel} per vehicle, up to 4 passengers and 4 suitcases. Request via WhatsApp.`,
     intro: "Disembarking in Valparaíso and heading to Santiago? Arrange your private vehicle in advance so you can travel directly to your hotel or other agreed destination without arranging transport on arrival. Confirm your meeting point and pickup time with us before your cruise arrives.",
     steps: [
       { title: "Share your cruise details", text: "Send your ship name, arrival date and estimated disembarkation time. We will confirm the pickup arrangements and availability with you." },
@@ -47,7 +47,7 @@ export const routes: TransferRoute[] = [
     label: "Santiago to Valparaiso private transfer",
     title: `Santiago to Valparaiso Private Transfer | ${transferFareLabel} Per Vehicle`,
     headline: "Private transfer from Santiago to Valparaíso",
-    description: `Book a private door-to-door ride from your Santiago hotel or Airbnb to Valparaiso, Chile. ${transferFareLabel} per vehicle, up to 4 passengers and 4 suitcases. Contact us on WhatsApp.`,
+    description: `Private ride from your Santiago hotel or Airbnb to Valparaíso. ${transferFareLabel} per vehicle, up to 4 passengers and 4 suitcases. Request via WhatsApp.`,
     intro: "Travel from your hotel or Airbnb in Santiago to Valparaíso in a private vehicle reserved for your group. Arrange your departure time and destination in advance rather than managing luggage on shared transportation.",
     steps: [
       { title: "Choose your pickup address", text: "Send us the name and address of your hotel or accommodation in Santiago, along with your preferred departure date and time." },
@@ -87,7 +87,7 @@ export const routes: TransferRoute[] = [
     label: "Santiago hotel to Valparaiso cruise port",
     title: `Santiago Hotel to Valparaiso Cruise Port Transfer | ${transferFareLabel}`,
     headline: "Private transfer from your Santiago hotel to Valparaíso cruise port",
-    description: `Joining a cruise in Valparaiso, Chile? Pre-book a private ride from your Santiago accommodation to the agreed cruise passenger drop-off point. ${transferFareLabel} per vehicle.`,
+    description: `Private transfer from a Santiago hotel to Valparaíso cruise port. ${transferFareLabel} per vehicle, up to 4 passengers. Arrange your boarding-day pickup in advance.`,
     intro: "Starting your cruise in Valparaíso? Arrange a private transfer from your hotel or Airbnb in Santiago before embarkation day. Tell us your ship, your boarding window and your luggage so we can agree on a pickup time and passenger drop-off point with you.",
     steps: [
       { title: "Check your cruise documents", text: "Verify that your departure port is Valparaíso, Chile. Some itineraries and booking websites use Santiago in the port name. Valparaíso and San Antonio are different ports; check the terminal and passenger access instructions issued by your cruise line." },
