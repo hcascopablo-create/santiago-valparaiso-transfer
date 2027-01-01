@@ -1,6 +1,7 @@
 "use client";
 
 import { useRef, useState, type FormEvent } from "react";
+import Link from "next/link";
 import { FaWhatsapp } from "react-icons/fa";
 import {
   airportDestinations, airportDirectionLabels, airportRate, airportSource,
@@ -61,7 +62,9 @@ export default function AirportBookingForm({ destinationSlug }: { destinationSlu
   return (
     <div id="airport-booking" className="scroll-mt-6 rounded-3xl border border-slate-200 bg-white p-5 text-slate-900 shadow-xl sm:p-7">
       <h2 className="text-2xl font-bold sm:text-3xl">Request your airport transfer</h2>
-      <p className="mt-2 text-sm text-slate-600">Select arrival, departure or both. We confirm your request directly on WhatsApp.</p>
+      <p className="mt-2 text-sm text-slate-600">Send your request directly through our website. We check availability before payment.</p>
+      <Link href={"/?route="+(destinationSlug==="valparaiso"?"airport-valparaiso":destinationSlug==="vina-del-mar"?"airport-vina":destinationSlug==="custom-destination"?"other":"airport-santiago")+"#book-transfer"} className="mt-4 flex min-h-12 items-center justify-center rounded-xl bg-teal-800 px-4 py-3 font-bold text-white">Request transfer online</Link>
+      <p className="mt-5 text-sm font-semibold text-slate-700">Prefer to share flight details directly by WhatsApp? Use the alternative form below instead.</p>
       <form onSubmit={submit} onChange={() => { setError(""); setPreparedRequest(false); }} className="mt-6 space-y-5">
         {!destinationSlug && <label className={labelClass}>Destination
           <select className={fieldClass} value={destination} onChange={(e) => setDestination(e.target.value)} required>
