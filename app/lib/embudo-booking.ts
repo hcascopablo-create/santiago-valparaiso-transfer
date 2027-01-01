@@ -27,6 +27,6 @@ export async function forwardBooking(request: Request, sender: typeof fetch = fe
     if (payload?.guest !== true || typeof receipt?.code !== "string" || !/^EMB-MP-[A-F0-9]{16}$/.test(receipt.code) ||
         typeof receipt.status !== "string" || !["requested","awaiting_payment","confirmed_manually","cancelled"].includes(receipt.status))
       return answer({error:"service_unavailable"},503);
-    return answer({code:receipt.code,status:receipt.status},201);
+    return answer({code:receipt.code,status:receipt.status,fixedUsd:typeof receipt.fixedUsd==="number"?receipt.fixedUsd:undefined},201);
   } catch { return answer({error:"service_unavailable"},503); }
 }
