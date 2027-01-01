@@ -131,8 +131,15 @@ export default function AnalyticsConsent() {
       if (!data || w[`ga-disable-${GA_ID}`] || !initialized) return;
       w.gtag?.("event", "whatsapp_click", { ...data, page_referrer: lastReferrer.current, send_to: GA_ID });
     }
+    function received() {
+      const w = window as AnalyticsWindow;
+      if (getChoice() !== "accepted" || !isProduction(window.location.hostname) || !initialized || w[`ga-disable-${GA_ID}`]) return;
+      const page = publicPage(window.location.pathname);
+      if (page) w.gtag?.("event", "transfer_request_received", { ...page, send_to: GA_ID });
+    }
+    window.addEventListener("svt-request-received", received);
     document.addEventListener("click", onClick, true);
-    return () => document.removeEventListener("click", onClick, true);
+    return () => { window.removeEventListener("svt-request-received", received); document.removeEventListener("click", onClick, true); };
   }, []);
 
   const showPanel = open || choice === "unknown";
@@ -141,7 +148,7 @@ export default function AnalyticsConsent() {
       {showPanel ? (
         <div className="rounded-xl border border-slate-200 bg-white p-4 text-sm text-slate-800 shadow-lg">
           <p className="font-semibold text-slate-900">Optional website analytics</p>
-          <p className="mt-1 leading-relaxed">We use Google Analytics, if you agree, to measure page visits and clicks on WhatsApp buttons. Your booking details are not sent to Analytics. You can change your choice at any time.</p>
+          <p className="mt-1 leading-relaxed">We use Google Analytics, if you agree, to measure page visits, transfer requests received and clicks on WhatsApp buttons. Your booking details are not sent to Analytics. You can change your choice at any time.</p>
           <p className="mt-2 text-xs"><a className="underline" href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener noreferrer">How Google uses data</a></p>
           <div className="mt-3 flex flex-wrap gap-2">
             <button type="button" className="flex-1 rounded-lg border border-slate-300 bg-white px-3 py-2 font-semibold hover:bg-slate-100" onClick={() => { choose("declined"); setOpen(false); }}>Reject</button>

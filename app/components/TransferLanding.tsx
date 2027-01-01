@@ -4,6 +4,7 @@ import { FaWhatsapp } from "react-icons/fa";
 import { routes, siteUrl, transferFareUsd, transferFareLabel, whatsappUrl, type TransferRoute } from "../lib/transfer-routes";
 
 export default function TransferLanding({ route }: { route: TransferRoute }) {
+  const bookingRoute = ({ "santiago-to-valparaiso":"santiago-valparaiso", "valparaiso-to-santiago":"valparaiso-santiago", "santiago-to-valparaiso-cruise-port":"santiago-port", "valparaiso-cruise-port-to-santiago":"port-santiago" } as Record<string,string>)[route.slug] || "other";
   const contact = whatsappUrl(route.message, route.slug);
   const service = {
     "@context": "https://schema.org",
@@ -44,7 +45,8 @@ export default function TransferLanding({ route }: { route: TransferRoute }) {
               <li>Private vehicle for your group</li>
               <li>24/7 by advance reservation</li>
             </ul>
-            <a href={contact} target="_blank" rel="noopener noreferrer" data-svt-event="whatsapp_click" data-svt-source={route.slug} className="flex min-h-12 items-center justify-center gap-2 rounded-xl bg-green-700 px-4 py-4 text-center font-bold text-white hover:bg-green-800"><FaWhatsapp aria-hidden="true" size={23} /> Request availability on WhatsApp</a>
+            <Link href={"/?route="+bookingRoute+"#book-transfer"} className="flex min-h-12 items-center justify-center rounded-xl bg-teal-800 px-4 py-4 text-center font-bold text-white">Request your transfer</Link>
+            <a href={contact} target="_blank" rel="noopener noreferrer" data-svt-event="whatsapp_click" data-svt-source={route.slug} className="flex min-h-12 items-center justify-center gap-2 rounded-xl mt-3 border border-green-700 bg-white px-4 py-3 text-center font-semibold text-green-800 hover:bg-green-50"><FaWhatsapp aria-hidden="true" size={23} /> Ask on WhatsApp</a>
             <p className="mt-3 text-center text-xs text-slate-600">Your reservation is confirmed directly with us.</p>
           </aside>
         </div>

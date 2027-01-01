@@ -22,6 +22,7 @@ const titles: Record<string, string> = {
 };
 
 const sources: Record<string, string> = {
+  "central-booking-fallback": "reservation_request",
   "home-booking": "reservation_request",
   "airport-santiago-arrival": "airport_transfer_request",
   "airport-santiago-departure": "airport_transfer_request",
