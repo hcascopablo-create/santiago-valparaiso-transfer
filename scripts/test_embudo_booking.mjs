@@ -1,0 +1,15 @@
+import assert from "node:assert/strict";
+import {forwardBooking} from "../app/lib/embudo-booking.ts";
+const payload={trip:{from:"Santiago",to:"Valparaíso",date:"2027-12-30",time:"10:00",passengers:2,bags:2,returnTrip:false},name:"Example",email:"example@example.invalid",phone:"",consent:true,requestKey:"example-key-not-real"};
+const make=(body=payload,extra={})=>new Request("https://santiagovalparaisotransfer.cl/api/booking",{method:"POST",headers:{"Content-Type":"application/json",...extra},body:JSON.stringify(body)});
+const response=(body,status=200)=>Response.json(body,{status});
+let calls=0;
+const ok=async (url,options)=>{calls++;assert.equal(url,"https://embudo-transfer.peppyemery6.chatgpt.site/api/manual-paypal");assert.equal(options?.redirect,"error");assert.deepEqual(JSON.parse(String(options?.body)),payload);return response({guest:true,request:{code:"EMB-MP-1234567890ABCDEF",status:"requested",privateField:"must not return"}},201)};
+const saved=await forwardBooking(make(),ok);assert.equal(saved.status,201);assert.deepEqual(await saved.json(),{code:"EMB-MP-1234567890ABCDEF",status:"requested"});
+assert.equal((await forwardBooking(make({...payload,consent:false}),ok)).status,400);
+assert.equal((await forwardBooking(make(payload,{"sec-fetch-site":"cross-site"}),ok)).status,400);assert.equal(calls,1);
+assert.equal((await forwardBooking(make(),async()=>response({error:"pickup_unavailable"},409))).status,409);
+assert.equal((await forwardBooking(make(),async()=>response({guest:false,request:{code:"EMB-MP-1234567890ABCDEF",status:"requested"}}))).status,503);
+assert.equal((await forwardBooking(make(),async()=>new Response("<html>Sign in</html>",{status:200,headers:{"content-type":"text/html"}}))).status,503);
+assert.equal((await forwardBooking(make(),async()=>{throw new Error("timeout")})).status,503);
+console.log("PASS consent, same-origin, idempotency key forwarding, verified guest receipt, unavailable pickup, invalid upstream, auth/timeout fail closed; no live calls.");
