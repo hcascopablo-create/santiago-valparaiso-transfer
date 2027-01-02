@@ -8,7 +8,7 @@ export function AirportRouteCards({ exclude }: { exclude?: string }) {
       {airportDestinations.filter((item) => item.slug !== exclude).map((item: AirportDestination) => (
         <Link key={item.slug} href={airportDestinationPath(item)} className="flex min-w-0 flex-col rounded-2xl border border-slate-200 bg-white p-5 shadow-sm transition hover:border-teal-700 hover:shadow-md">
           <span className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wide text-teal-800"><FaPlaneArrival aria-hidden="true" /> Airport SCL ↔ {item.city}</span>
-          <h3 className="mt-3 text-xl font-bold text-slate-900">{item.city === "Other destinations" ? "Private transfers to other cities" : `Private airport transfer — ${item.city}`}</h3>
+          <h3 className="mt-3 text-xl font-bold text-slate-900">{item.city === "Other destinations" ? "Private transfers to other cities" : `Santiago Airport to ${item.city} private transfer`}</h3>
           <p className="mt-3 text-3xl font-extrabold text-teal-800">{airportRate(item, "arrival")}</p>
           <p className="mt-1 text-sm text-slate-600">{item.oneWayUsd !== null ? "One way per vehicle · up to 4 passengers" : "Individual quotation · up to 4 passengers"}</p>
           <p className="mt-2 text-sm text-slate-600">Arrival, departure or round-trip quote.</p>

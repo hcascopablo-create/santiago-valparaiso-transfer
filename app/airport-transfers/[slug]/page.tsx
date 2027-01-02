@@ -6,6 +6,7 @@ import AirportBookingForm from "../../components/AirportBookingForm";
 import { AirportRouteCards } from "../../components/AirportOverview";
 import { airportDestinations, airportDestinationPath, airportName, airportPath, airportRate } from "../../lib/airport-transfers";
 import { company, siteUrl } from "../../lib/transfer-routes";
+import { airportGuide } from "../../lib/airport-route-guide";
 
 type Props = { params: Promise<{ slug: string }> };
 export const dynamicParams = false;
@@ -34,6 +35,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 export default async function AirportDestinationPage({ params }: Props) {
   const destination = await getDestination(params);
   const canonical = siteUrl + airportDestinationPath(destination);
+  const guide = airportGuide(destination.slug);
   const schema = {
     "@context": "https://schema.org", "@type": "Service", "@id": canonical + "#service",
     name: destination.headline, description: destination.description, url: canonical,
@@ -99,10 +101,30 @@ export default async function AirportDestinationPage({ params }: Props) {
             ["Does submitting a request reserve my ride immediately?", "No. Send your request on WhatsApp and wait for confirmation of availability, meeting details and total fare."],
           ].map(([question, answer]) => <div key={question} className="py-4"><dt className="font-bold">{question}</dt><dd className="mt-2 leading-relaxed text-slate-600">{answer}</dd></div>)}
         </dl>
+        <section className="mt-10" aria-labelledby="route-guide">
+          <h2 id="route-guide" className="text-2xl font-bold">{guide.heading}</h2>
+          <dl className="mt-4 divide-y divide-slate-200 rounded-2xl border border-slate-200 px-5">
+            {guide.questions.map(({ question, answer }) => (
+              <div key={question} className="py-4">
+                <dt className="font-bold">{question}</dt>
+                <dd className="mt-2 leading-relaxed text-slate-600">{answer}</dd>
+              </div>
+            ))}
+          </dl>
+          <h2 className="mt-8 text-2xl font-bold">Other ways to plan your trip</h2>
+          <ul className="mt-4 grid gap-4 sm:grid-cols-2">
+            {guide.related.map(({ href, label, description }) => (
+              <li key={href} className="rounded-2xl border border-slate-200 p-5">
+                <Link href={href} className="font-semibold text-teal-800 underline underline-offset-4">{label}</Link>
+                <p className="mt-2 text-sm leading-relaxed text-slate-600">{description}</p>
+              </li>
+            ))}
+          </ul>
+        </section>
         <h2 className="mb-5 mt-12 text-3xl font-bold">Explore other airport transfer routes</h2>
         <AirportRouteCards exclude={destination.slug} />
       </section>
-      <footer className="bg-slate-900 px-6 py-10 text-white"><div className="mx-auto max-w-6xl"><p className="font-bold">Santiago Valparaíso Transfer</p><p className="mt-2 text-sm text-slate-300">Private transfers and tours in Chile · +56 9 3236 0009</p><div className="mt-4 flex flex-wrap gap-5 text-sm"><Link href="/" className="underline">Home</Link><Link href={airportPath} className="underline">All airport transfers</Link><Link href="/private-tours" className="underline">Private tours</Link></div></div></footer>
+      <footer className="bg-slate-900 px-6 py-10 text-white"><div className="mx-auto max-w-6xl"><p className="font-bold">Santiago Valparaíso Transfer</p><p className="mt-2 text-sm text-slate-300">Private transfers and tours in Chile · <a href="tel:+56932360009" className="underline">+56 9 3236 0009</a> · <a href="mailto:reservas@santiagovalparaisotransfer.cl" className="break-all underline">reservas@santiagovalparaisotransfer.cl</a></p><div className="mt-4 flex flex-wrap gap-5 text-sm"><Link href="/" className="underline">Home</Link><Link href={airportPath} className="underline">All airport transfers</Link><Link href="/private-tours" className="underline">Private tours</Link></div></div></footer>
     </main>
   );
 }
