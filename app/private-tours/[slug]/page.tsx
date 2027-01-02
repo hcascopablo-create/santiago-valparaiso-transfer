@@ -163,6 +163,7 @@ export default async function TourDetailPage({ params }: Props) {
           </Link>)}
         </div>
         {detail.transferLink && <Link href={detail.transferLink.href} className="mt-6 inline-block font-semibold text-blue-700 underline underline-offset-4">{detail.transferLink.label}</Link>}
+        {tour.id === "tour-valparaiso" && <p className="mt-4 text-sm leading-relaxed text-slate-700">Compare a sightseeing day trip with a point-to-point ride in our <Link href="/travel-guide/valparaiso-to-santiago" className="font-semibold text-blue-700 underline underline-offset-4">Valparaíso and Santiago transport guide</Link>.</p>}
         <div className="mt-6 rounded-2xl border border-slate-200 bg-slate-50 p-5">
           <h3 className="font-bold">Planning your arrival or departure?</h3>
           <p className="mt-2 text-sm leading-relaxed text-slate-700">Airport transportation is booked separately from your private tour. See prices and request an arrival, departure or round-trip transfer.</p>
