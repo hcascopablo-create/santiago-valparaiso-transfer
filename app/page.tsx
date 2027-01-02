@@ -384,6 +384,7 @@ Available 24/7.
       Popular Routes
     </h2>
 
+    <p className="mx-auto mb-7 max-w-3xl text-center leading-relaxed text-slate-700">Planning your journey after a cruise or between hotels? <Link href="/travel-guide/valparaiso-to-santiago" className="font-semibold text-blue-700 underline underline-offset-4">Compare ways to get from Valparaíso to Santiago</Link>, including buses, private rides, airport connections and luggage.</p>
     <div className="grid md:grid-cols-2 gap-6">
       {routes.map((item) => (
         <Link key={item.slug} href={"/" + item.slug} className="rounded-2xl border border-slate-200 bg-white p-6 text-slate-900 shadow-sm hover:border-blue-600 hover:shadow-md">

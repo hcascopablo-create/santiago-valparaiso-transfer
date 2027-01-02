@@ -45,3 +45,12 @@ test("each detail page is allowlisted and preserves fixed tour inquiry labels", 
   }
   assert.equal(publicPage("/private-tours/unknown"), null);
 });
+
+test("travel guide visits and inquiries use a fixed path and source without personal data", () => {
+  const path = "/travel-guide/valparaiso-to-santiago";
+  assert.equal(publicPage(path).page_path, path);
+  assert.equal(contactEvent(path, "valparaiso-travel-guide", "wa.me").contact_type, "route_inquiry");
+  assert.equal(contactEvent(path, "valparaiso-travel-guide", "wa.me").contact_source, "valparaiso-travel-guide");
+  assert.equal(publicPage(path + "?email=private"), null);
+  assert.equal(contactEvent(path, "email=private", "wa.me"), null);
+});

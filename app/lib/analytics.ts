@@ -17,6 +17,7 @@ const titles: Record<string, string> = {
   "/private-tours/wine-and-custom-tours": "Private wine and custom tours in Central Chile",
   "/santiago-to-valparaiso": "Santiago to Valparaiso",
   "/valparaiso-to-santiago": "Valparaiso to Santiago",
+  "/travel-guide/valparaiso-to-santiago": "Valparaiso to Santiago travel guide",
   "/valparaiso-cruise-port-to-santiago": "Valparaiso cruise port to Santiago",
   "/santiago-to-valparaiso-cruise-port": "Santiago hotel to Valparaiso cruise port",
 };
@@ -43,6 +44,7 @@ const sources: Record<string, string> = {
   "home-floating": "inquiry",
   "santiago-to-valparaiso": "route_inquiry",
   "valparaiso-to-santiago": "route_inquiry",
+  "valparaiso-travel-guide": "route_inquiry",
   "valparaiso-cruise-port-to-santiago": "route_inquiry",
   "santiago-to-valparaiso-cruise-port": "route_inquiry",
 };
