@@ -68,7 +68,7 @@ def load_page(path):
 def test_search_pages():
     urls = [e.text for e in ET.parse(ROOT / "public/sitemap.xml").getroot().iter() if e.tag.endswith("}loc")]
     paths = {urlparse(url).path for url in urls}
-    assert len(urls) == len(paths) == 15
+    assert len(urls) == len(paths) == 16
     pages = {path: load_page(path) for path in paths}
     titles, descriptions = set(), set()
     for path, page in pages.items():
@@ -101,7 +101,22 @@ def test_search_pages():
         assert "tel:+56932360009" in airport.links
     for path in ("/", "/airport-transfers"):
         assert all("/airport-transfers/" + slug in pages[path].links for slug, *_ in pairs)
-    print("Verified: 15 unique commercial pages, correct canonicals, robots, structured contact and reciprocal links.")
+    guide = "/travel-guide/valparaiso-to-santiago"
+    linked_routes = {
+        "/valparaiso-cruise-port-to-santiago",
+        "/santiago-to-valparaiso",
+        "/valparaiso-to-santiago",
+        "/santiago-to-valparaiso-cruise-port",
+        "/private-tours/valparaiso-day-trip",
+    }
+    assert linked_routes | {"/airport-transfers/valparaiso"} <= pages[guide].links
+    for path in linked_routes | {"/"}:
+        assert guide in pages[path].links, path
+    assert "USD 62.50" in " ".join(pages[guide].text.split())
+    assert "San Antonio are separate ports" in pages[guide].text
+    assert "USD 112.50" in pages["/private-tours/valparaiso-day-trip"].text
+    assert "mailto:reservas@santiagovalparaisotransfer.cl" in pages[guide].links
+    print("Verified: 16 unique indexable pages, correct canonicals, robots, structured contact, route guide links and valid fare examples.")
 
 if __name__ == "__main__":
     test_search_pages()
