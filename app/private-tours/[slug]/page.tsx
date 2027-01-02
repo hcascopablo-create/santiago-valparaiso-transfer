@@ -6,6 +6,7 @@ import { FaWhatsapp } from "react-icons/fa";
 import { company, siteUrl, whatsappUrl } from "../../lib/transfer-routes";
 import { privateTours, tourDetailPath, tourExcludes, tourIncludes, tourMessage, tourPath, tourRate, tourRateBasis } from "../../lib/tours";
 import { tourDetail } from "../../lib/tour-details";
+import { airportLinkForTour } from "../../lib/airport-route-guide";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -44,6 +45,7 @@ export default async function TourDetailPage({ params }: Props) {
   const detail = tourDetail(tour);
   const canonical = siteUrl + tourDetailPath(tour);
   const contact = whatsappUrl(tourMessage(tour), tour.id);
+  const airportLink = airportLinkForTour(tour.id);
   const schema = {
     "@context": "https://schema.org",
     "@type": "Service",
@@ -161,6 +163,11 @@ export default async function TourDetailPage({ params }: Props) {
           </Link>)}
         </div>
         {detail.transferLink && <Link href={detail.transferLink.href} className="mt-6 inline-block font-semibold text-blue-700 underline underline-offset-4">{detail.transferLink.label}</Link>}
+        <div className="mt-6 rounded-2xl border border-slate-200 bg-slate-50 p-5">
+          <h3 className="font-bold">Planning your arrival or departure?</h3>
+          <p className="mt-2 text-sm leading-relaxed text-slate-700">Airport transportation is booked separately from your private tour. See prices and request an arrival, departure or round-trip transfer.</p>
+          <Link href={airportLink.href} className="mt-3 inline-block font-semibold text-blue-700 underline underline-offset-4">{airportLink.label}</Link>
+        </div>
       </section>
 
       <footer className="bg-slate-900 px-6 py-10 text-white">

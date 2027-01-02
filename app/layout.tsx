@@ -70,6 +70,9 @@ const structuredData = {
       "@id":
         "https://santiagovalparaisotransfer.cl/#organization",
       name: "Santiago Valparaiso Transfer",
+      alternateName: "Santiago Valparaíso Transfer",
+      telephone: "+56932360009",
+      email: "reservas@santiagovalparaisotransfer.cl",
       url: "https://santiagovalparaisotransfer.cl/",
       logo: "https://santiagovalparaisotransfer.cl/logo-mark.png",
       description:
