@@ -61,6 +61,8 @@ const details: Record<string, Detail> = {
       { question: "Can we include Viña del Mar or a winery on the same day?", answer: "Yes, we can discuss a combined itinerary, but the USD 450 Valparaíso fare applies to this destination. Additional or combined destinations require a separate quote." },
       { question: "Are funicular rides and museum tickets included?", answer: "No. Admissions, meals and tastings are separate. Any funicular or museum visit depends on availability and the agreed itinerary." },
       { question: "What if I only need to travel one way?", answer: "A one-way transfer is a different service. Use our private transfer page to discuss a point-to-point ride rather than a day tour." },
+      { question: "Can I visit Valparaíso on a day trip from Santiago?", answer: "Yes. Plan for the drive along Ruta 68 in both directions and spend the remaining time exploring the city. An itinerary might include the port district in the morning, lunch and Cerro Alegre or Cerro Concepción before returning to Santiago. It is an example: agree on your pickup, return time and practical stops in advance." },
+      { question: "How much would a private Valparaíso tour cost for four travelers?", answer: "The USD 450 round-trip fare is for the private vehicle with driver and guide, up to four passengers. Split between four travelers, that is USD 112.50 each, before separately paid meals, admissions or tastings. Confirm the total and itinerary directly." },
     ],
     references: [
       { url: "https://chile.travel/atractivos/cerro-alegre-y-concepcion/", label: "Cerro Alegre and Cerro Concepción — Chile Travel" },
